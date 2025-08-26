@@ -58,7 +58,7 @@ def get_departureboard(id:str):
     params = {
         "accessId": ACCESS_ID,
         "id":id,
-        "duration": "10",
+        "duration": "60",
         "type": "DEP",
         "format": "json",
     }
