@@ -41,10 +41,6 @@ def get_nearbystations(lat:float, long:float):
     except requests.exceptions.RequestException as e:
         return f"An error occurred: {e}"
 
-
-
-
-
 @mcp.tool
 def get_departureboard(id:str):
     """
@@ -73,6 +69,26 @@ def get_departureboard(id:str):
         return f"Error: Failed to decode JSON. Response text was: {response.text}"
     except requests.exceptions.RequestException as e:
         return f"An error occurred: {e}"
+
+@mcp.prompt
+def get_users_stations_prompt(city: str) -> str:
+    """Finds RMV stations in a given city"""
+    return f"""
+    Can you find RMV stations in {city}. List the first 10 stations with Station ID and their names.
+    """
+
+@mcp.prompt
+def get_departures_hauptwache_prompt() -> str:
+    """Finds the next departures of S8 or S9 from Frankfurt Hauptwache to Wiesbaden"""
+    return f"""
+    Can you find the next RMV departures from the station "Frankfurt, Hauptwache" to Wiesbaden.
+    Please show only departures using S8 or S9.
+    Please show only departures for the next 45min.
+    Prepare a nice structured table. The table should have the following schema: "LINE", "DESTINATION", "Planned Departure", "Actual Departure", "Platform"
+    Inform about any possible impediments on the way.
+    """
+
+
 
 
 if __name__ == "__main__":
